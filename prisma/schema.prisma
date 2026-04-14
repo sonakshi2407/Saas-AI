@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id      String @id @default(uuid())
+  email   String @unique
+  credits Int    @default(10)
+  usages  ApiUsage[]
+  generations Generation[]
+
+  @@map("users")
+}
+
+model ApiUsage {
+  id     String @id @default(uuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+  count  Int    @default(0)
+
+  @@map("api_usages")
+}
+
+model Generation {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  prompt    String   @db.Text
+  result    String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@map("generations")
+}
