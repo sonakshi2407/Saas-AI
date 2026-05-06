@@ -21,7 +21,7 @@ export async function POST(request: Request) {
             return NextResponse.json({ error: "Prompt is required" }, { status: 400 });
         }
 
-        const txResult = await db.$transaction(async (tx: typeof db) => {
+        const txResult = await db.$transaction(async (tx) => {
             const dbUser = await tx.user.findUnique({
                 where: { email: user.email },
                 select: { id: true, credits: true },
